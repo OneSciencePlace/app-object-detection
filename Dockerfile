@@ -43,11 +43,13 @@ RUN python -c "from ultralytics import YOLO; YOLO('yolo11n.pt')"
 # No setuid or setgid files (plan S-7). The image holds no secret and runs no
 # server, but a setuid program is a way up in any container run without
 # no-new-privileges; Apptainer mounts the image nosuid anyway. Keep this after
-# the last package install; the build fails if any are left.
+# the last package install. A default (plan D-13): an image that needs a
+# setuid program may drop it, and gets a warning if any are left; setuid
+# files fail the image's validation (part B).
 RUN find / -xdev -perm /6000 -type f -exec chmod a-s {} + || true; \
     _left="$(find / -xdev -perm /6000 -type f 2>/dev/null | head -5)"; \
     if [ -n "$_left" ]; then printf '%s\n' "$_left" >&2; \
-        echo "setuid/setgid files remain (above)" >&2; exit 1; fi
+        echo "[build] WARNING: setuid/setgid files remain (above): the image fails its validation" >&2; fi
 
 COPY run.py entrypoint.sh /app/
 # Explicit modes. COPY preserves the build context's permissions, so a checkout

@@ -143,3 +143,21 @@ docker run --rm --user "$(id -u):$(id -g)" \
 `apptainer build` from a local archive needs no root and no fakeroot. Test the
 `.sif` and not just the image: read-only-filesystem bugs never show up under
 `docker run`.
+
+## Testing before a release
+
+No tests of its own beyond the local run above. Part B, from an `osp-ops`
+checkout, on the branch image (`sha-<short>`) and again on the release, with
+any JPEG that has something in it to detect, as `photo.jpg`:
+
+```bash
+bash tools/validate.sh app --kind batch \
+  --image ghcr.io/onescienceplace/app-object-detection-sif:<tag> \
+  --batch-input photo.jpg --batch-args "--image photo.jpg" \
+  --batch-expect detections.json --batch-expect photo_detected.jpg \
+  --by "<your name>"
+```
+
+On a system, the pairing adds the system's batch additions
+(`validate.sh pairing --kind batch … --batch-extra "--pid --ipc"` on the AWS
+test VM). The order, and what every repository runs: `osp-ops` `runbooks/validate-system.md`, "What to run, per repository".
