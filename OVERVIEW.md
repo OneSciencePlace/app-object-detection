@@ -7,7 +7,7 @@ it an image; it gives you back the same image with boxes drawn around what it
 found, plus a machine-readable list of those objects, how confident it was
 about each one, and where in the picture they are.
 
-It uses a general-purpose model trained to recognise eighty common categories —
+It uses a general-purpose model trained to recognize eighty common categories —
 people, vehicles, animals, furniture, food, everyday household items. It cannot
 find things outside that list, so a picture with none of them in it correctly
 comes back empty.
@@ -21,7 +21,7 @@ have a folder of images rather than a single interesting one.
 - Running detection across a large image set on a cluster, one job per batch.
 - A step inside a larger pipeline, where the object list feeds whatever comes
   next.
-- Teaching what a containerised analysis job looks like end to end, without the
+- Teaching what a containerized analysis job looks like end to end, without the
   distraction of a user interface.
 - Producing a consistent, reproducible baseline that other tools can be
   compared against — the model and its version are fixed inside the container,
